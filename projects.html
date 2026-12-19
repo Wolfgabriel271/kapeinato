@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jazen Gabriel | Projects</title>
+    <meta name="description" content="Projects by Jazen Gabriel M. Digamon: an ESP32 multi-mode autonomous rover (HX-1), a C-based car rental management system, and a full-stack PHP/MySQLi cafe ordering platform.">
+    <meta name="theme-color" content="#07090D">
+    <meta name="color-scheme" content="dark light">
+    <meta property="og:title" content="Jazen Gabriel | My Works">
+    <meta property="og:description" content="A look at the systems and applications I've built, from console programs to full-stack web platforms.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css?v=3">
+
+    <script>
+        try {
+            if (localStorage.getItem('portfolio-theme') !== 'light') {
+                document.documentElement.classList.add('dark-mode');
+            }
+        } catch (e) {
+            document.documentElement.classList.add('dark-mode');
+        }
+    </script>
+    <script src="https://unpkg.com/@studio-freight/lenis@1.0.39/dist/lenis.min.js" defer></script>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <div class="bg-overlay"></div>
+    <div class="blood-moon"></div>
+    <div class="moon-glow"></div>
+    <div class="fog-layer fog-1"></div>
+    <div class="fog-layer fog-2"></div>
+    <div class="fog-layer fog-3"></div>
+    <canvas id="bg-canvas"></canvas>
+    <div class="vignette"></div>
+    
+    <div class="gothic-border top-border"></div>
+    <div class="gothic-border bottom-border"></div>
+
+    <nav aria-label="Main navigation">
+        <div class="nav-rune left-rune">✦</div>
+        <a href="index.html" class="logo">
+            <span class="logo-pre">— </span>JAZEN GABRIEL<span class="logo-post"> —</span>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="resume.html">Resume</a></li>
+            <li><a href="projects.html" class="active">Projects</a></li>
+            <li><a href="certifications.html">Certifications</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div class="nav-actions">
+            <button id="theme-toggle" class="theme-btn" aria-label="Toggle Theme">
+                <i class="fa-solid fa-moon"></i>
+            </button>
+            <button class="hamburger-btn" id="hamburger-btn" aria-label="Toggle Menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="nav-rune right-rune">✦</div>
+        </div>
+    </nav>
+    <div class="mobile-menu-overlay" id="mobile-menu-overlay"></div>
+
+    <main class="container" id="main-content">
+        <div class="page-header">
+            <div class="section-label">
+                <span class="label-rune">✦</span> PORTFOLIO <span class="label-rune">✦</span>
+            </div>
+            <h1 class="page-title">My Works</h1>
+            <div class="title-underline"></div>
+        </div>
+
+        <div class="projects-grid" id="projects-container">
+            
+            <div class="project-box" data-project-id="foursight">
+                <div class="project-image">
+                    <img src="Foursight Car Rental Management System.png" alt="Foursight Car Rental Management System" loading="lazy" decoding="async">
+                </div>
+                <div class="project-info">
+                    <h3>Foursight Car Rentals</h3>
+                    <p>A comprehensive C program implementing a full-featured car rental management system. Features include role-based login, live dashboards, automated late fee calculation, barcode generation, and detailed reporting with an ANSI color console UI.</p>
+                    
+                    <div class="project-actions">
+                        <a href="https://github.com/Wolfgabriel271/CPEP112A-Final-project-Foursight-Car-Rental-Management-System-in-C-" target="_blank" rel="noopener noreferrer" class="folder-btn">
+                            <i class="fa-brands fa-github"></i> Source Code
+                        </a>
+                        <button class="plus-btn view-details-btn" data-project="foursight" title="Read Full Description">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-box" data-project-id="kapeinato">
+                <div class="project-image">
+                    <img src="Final kapeinato 2.png" alt="Kape Inato Cafe Management System" loading="lazy" decoding="async">
+                </div>
+                <div class="project-info">
+                    <h3>Kape Inato Cafe System</h3>
+                    <p>A full-stack cafe management web system featuring a customer-facing online ordering platform and a comprehensive administrative backend for inventory, sales tracking, and menu management, powered by PHP and MySQLi.</p>
+                    
+                    <div class="project-actions">
+                        <a href="https://github.com/Wolfgabriel271/kapeinato" target="_blank" rel="noopener noreferrer" class="folder-btn">
+                            <i class="fa-brands fa-github"></i> Source Code
+                        </a>
+                        <button class="plus-btn view-details-btn" data-project="kapeinato" title="Read Full Description">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-box" data-project-id="hx1rover">
+                <div class="project-image">
+                    <img src="HX-1 Rover.png" alt="HX-1 Rover ESP32 Autonomous Robot System" loading="lazy" decoding="async">
+                </div>
+                <div class="project-info">
+                    <h3>HX-1 Rover — Autonomous Robot</h3>
+                    <p>A multi-mode autonomous robot system built on ESP32, featuring Sumobot, Human Following, Obstacle Avoidance, and Maze Solving modes. Controlled via a smartphone web interface over Wi-Fi, with a 4-DOF robotic arm, live dual webcam feed, and an Orange Pi network bridge running a Java WebSocket server.</p>
+
+                    <div class="project-actions">
+                        <a href="https://github.com/Wolfgabriel271/HX-1-Rover-ESP32-Autonomous-Robot-System" target="_blank" rel="noopener noreferrer" class="folder-btn">
+                            <i class="fa-brands fa-github"></i> Source Code
+                        </a>
+                        <button class="plus-btn view-details-btn" data-project="hx1rover" title="Read Full Description">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="project-box" data-project-id="articuno">
+                <div class="project-image">
+                    <img src="articuno-robot.jpg" alt="Articuno, a maze-solving line follower robot with a blue 3D-printed chassis and six IR sensors" loading="lazy" decoding="async">
+                </div>
+                <div class="project-info">
+                    <h3>Articuno: Maze-Solving Robot</h3>
+                    <p>An Arduino line-follower robot built for my Data Structures and Algorithms final project. It follows lines with a PID controller, explores mazes with the left-hand rule, and stores its path in a stack so it can replay a dead-end-free route on the second run.</p>
+
+                    <div class="project-actions">
+                        <a href="https://github.com/Wolfgabriel271/Articuno-Arduino-Line-Follower-Maze-Solver" target="_blank" rel="noopener noreferrer" class="folder-btn">
+                            <i class="fa-brands fa-github"></i> Source Code
+                        </a>
+                        <button class="plus-btn view-details-btn" data-project="articuno" title="Read Full Description">
+                            <i class="fa-solid fa-plus"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+
+        </div>
+    </main>
+
+    <div class="modal-overlay" id="project-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title-heading" data-lenis-prevent>
+        <div class="modal-content">
+            <button type="button" class="close-modal" aria-label="Close project details">&times;</button>
+            <div id="modal-body">
+                </div>
+        </div>
+    </div>
+
+    <script src="script.js?v=3" defer></script>
+</body>
+</html>
