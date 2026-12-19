@@ -1,313 +1,217 @@
-# Jazen Gabriel M. Digamon --- Online Portfolio
+# ☕ Kape Inato — Café Ordering & Admin System
 
-### `wolfgabriel271.github.io`
+A full-stack web app for **Kape Inato**, a family-run kapehan in Tagbilaran, Bohol. Customers browse the menu and order ahead for pickup; the café owner manages the menu, inventory, orders, payments, and feedback from a protected admin dashboard.
 
-> *"Build with curiosity. Solve with purpose. Improve with every
-> iteration."*
+Built with **PHP, MySQL, vanilla JavaScript, and CSS**, and designed to run on free shared hosting ([InfinityFree](https://www.infinityfree.com/)).
 
-A personal portfolio website built with **vanilla HTML, CSS, and
-JavaScript**, featuring a Cyberpunk 2077-inspired visual style. The site
-combines a futuristic Night City atmosphere with responsive layouts,
-interactive elements, and a focus on my journey toward a career in
-software engineering.
-
-------------------------------------------------------------------------
-
-## 👤 About
-
-This is the personal portfolio website of **Jazen Gabriel M. Digamon**,
-a BS Computer Engineering student at the **University of Bohol**,
-Philippines. It presents my background, technical interests, projects,
-certifications, and contact information.
-
-My long-term career goal is to become a **Senior Software Engineer**. I
-am building my foundations in programming, software design, web
-development, databases, algorithms, debugging, testing, and version
-control. My Computer Engineering background also helps me understand how
-software interacts with hardware and embedded systems.
-
-> **Career mindset:** Grow beyond writing code: design dependable
-> systems, help your team succeed, and keep learning from every
-> challenge.
-
-------------------------------------------------------------------------
-
-## 🌃 Theme --- Cyberpunk 2077 Inspired
-
-The interface uses a dark futuristic palette inspired by Night City,
-with neon accents, technical typography, grid details, and glowing
-interactive elements.
-
-  -----------------------------------------------------------------------
-  Color                   Hex                     Usage
-  ----------------------- ----------------------- -----------------------
-  **Cyber Yellow**        `#FCEE0A`               Primary accent,
-                                                  buttons, highlights
-
-  **Electric Cyan**       `#00F0FF`               Borders, interface
-                                                  details, glow effects
-
-  **Neon Magenta**        `#FF2A6D`               Secondary accent and
-                                                  gradient details
-
-  **Night City Black**    `#07090D`               Main dark background
-
-  **Deep Blue-Black**     `#0B1118`               Panels and cards
-
-  **Muted Steel**         `#8A9AAA`               Secondary text and
-                                                  neutral UI details
-  -----------------------------------------------------------------------
-
-The site is designed around a futuristic dark theme, with a light/dark
-theme control where supported by the current implementation. Motion and
-visual effects should remain usable on smaller screens and for visitors
-who prefer reduced motion.
-
-------------------------------------------------------------------------
-
-## 📄 Pages
-
-  -----------------------------------------------------------------------
-  Page                    File                    Description
-  ----------------------- ----------------------- -----------------------
-  **Home**                `index.html`            Main introduction,
-                                                  animated career-role
-                                                  text, social links, and
-                                                  navigation to other
-                                                  sections
-
-  **About**               `about.html`            Personal background,
-                                                  profile portrait,
-                                                  career aspirations, and
-                                                  software engineering
-                                                  mindset
-
-  **Resume**              `resume.html`           Education, core
-                                                  software-development
-                                                  competencies, and
-                                                  supporting technical
-                                                  skills
-
-  **Projects**            `projects.html`         Project showcase and
-                                                  project details
-
-  **Certifications**      `certifications.html`   Certificate gallery
-
-  **Contact**             `contact.html`          Contact information and
-                                                  available contact
-                                                  interactions
-  -----------------------------------------------------------------------
-
-------------------------------------------------------------------------
-
-## 🛠️ Built With
-
--   **HTML5** --- Semantic page structure
--   **CSS3** --- Responsive layouts, custom properties, visual effects,
-    transitions, and animations
--   **Vanilla JavaScript** --- Interactive elements and page behavior
-    without a frontend framework
--   **Google Fonts** --- Futuristic typography (requires an internet
-    connection)
--   **Font Awesome** --- Icons, if included by the current page assets
-    (requires the configured icon source)
-
-This project is intended to remain easy to run and understand: no
-JavaScript build step or package installation is required for the static
-website.
-
-------------------------------------------------------------------------
+---
 
 ## ✨ Features
 
--   🌃 **Cyberpunk-inspired visual design** with dark panels, neon
-    accents, grid details, and futuristic typography
--   💻 **Responsive layout** intended for desktop, laptop, tablet, and
-    mobile screens
--   🧑‍💻 **Animated career-role text** featuring
-    software-engineering-related roles, such as:
-    1.  Aspiring Senior Software Engineer
-    2.  Software Engineer
-    3.  Full-Stack Developer
-    4.  Backend Software Engineer
-    5.  Frontend Developer
-    6.  Application Software Developer
-    7.  Software Development Engineer
-    8.  API Developer
-    9.  Cloud Software Engineer
-    10. DevOps Engineer
--   🌗 **Theme control** for switching visual modes, where supported by
-    the current implementation
--   ✨ **Motion and interaction effects** designed to add depth without
-    making the content difficult to read
--   🧭 **Multi-page navigation** across Home, About, Resume, Projects,
-    Certifications, and Contact
--   📱 **Mobile-friendly interactions** and layouts
--   ♿ **Accessibility considerations**, including readable contrast,
-    keyboard usability, and reduced-motion support where implemented
--   ⚡ **Static-site simplicity** --- can be previewed locally with VS
-    Code and Live Server and hosted on GitHub Pages
+### Customer side
+- **Landing page** (`index.php`) with the café's story, highlights, and call-to-action.
+- **Live menu** (`menu.php`) pulled from the database, grouped by category (Pizza, Pasta, Drinks, Appetizers), with "special" items highlighted.
+- **Ratings & reviews**: customers can leave feedback per menu item, and average ratings are shown on the menu.
+- **Online pre-ordering** (`order.php`):
+  - Cart with live stock validation (out-of-stock or unavailable items can't be ordered)
+  - Pickup time and special instructions
+  - **Email confirmation** sent via PHPMailer (Gmail SMTP)
+  - **GCash / Maya payment proof upload** with an in-page QR code for payment
+  - **Order lookup** by order ID + email, plus a printable receipt with a QR code
 
-> **Note:** The exact behavior of interactive features can vary with the
-> version of `script.js` and `style.css` in the project folder. Test the
-> theme control, role animation, navigation, and any contact-form
-> behavior in a browser before publishing.
+### Admin side
+- **Secure login** (`login.php`): bcrypt password hashing, session ID regeneration, timing-attack mitigation.
+- **Dashboard** (`admin.php`) with revenue, today's sales, order counts, and charts (Chart.js).
+- **Menu management**: add / edit / delete items, image upload with MIME-type and size validation, category default images.
+- **Inventory tab**: quick stock edits, availability toggles, and a bulk stock reset.
+- **Online order management**: status workflow `pending → confirmed → preparing → ready → completed` (or `cancelled`), payment proof review, and payment confirmation. Customers are emailed on status changes.
+- **Real-time notifications** (`notifications.php`): the dashboard polls for new orders and new payment proofs and shows toast alerts, with an adaptive polling interval to go easy on shared hosting.
+- **Feedback viewer** and **analytics** tabs.
+- **Action log** (`action_logs.txt`) recording admin activity.
+- **Data reset tool** (`reset.php`, auth-guarded) for wiping test orders, order items, feedback, and logs while keeping menu items.
 
-------------------------------------------------------------------------
+---
 
-## 🧠 Core Engineering Competencies
+## 🧰 Tech Stack
 
-These are the software engineering areas I am developing through
-coursework, practice, and projects:
+| Layer | Technology |
+|---|---|
+| Backend | PHP 8+ (MySQLi, prepared statements) |
+| Database | MySQL / MariaDB |
+| Frontend | HTML5, CSS3 (custom dark theme), vanilla JavaScript |
+| Email | [PHPMailer](https://github.com/PHPMailer/PHPMailer) over Gmail SMTP |
+| Charts | [Chart.js](https://www.chartjs.org/) |
+| QR codes | [qrcodejs](https://github.com/davidshimjs/qrcodejs) (generation), [html5-qrcode](https://github.com/mebjas/html5-qrcode) (scanning) |
+| Hosting | InfinityFree (shared hosting) |
 
--   **Programming fundamentals:** C, C++, Java, Python, JavaScript, PHP,
-    and SQL
--   **Problem solving:** Breaking requirements into clear steps and
-    testable solutions
--   **Data structures and algorithms:** Building foundational knowledge
-    and practicing efficient problem solving
--   **Object-oriented programming:** Organizing code into reusable
-    classes and components
--   **Software design:** Writing readable, modular, and maintainable
-    code
--   **Debugging and testing:** Identifying errors, checking expected
-    behavior, and improving solutions
--   **Web development:** Building responsive user interfaces and
-    learning how frontend and backend systems work together
--   **Computer Engineering foundation:** Understanding the relationship
-    between software, computer systems, and hardware
+---
 
-### Supporting Technical Skills
+## 📁 Project Structure
 
--   **Frontend:** HTML, CSS, JavaScript, responsive design, and
-    accessibility fundamentals
--   **Backend foundations:** PHP, server-side programming concepts, and
-    API fundamentals
--   **Databases:** MySQL/MySQLi and relational database concepts
--   **Version control:** Git and GitHub
--   **Development workflow:** Requirements, implementation, debugging,
-    testing, and documentation
--   **Tools and technologies to explore:** TypeScript, React, Node.js,
-    Python web frameworks, Java Spring, and C#/.NET
-
-Only list technologies as proficient skills when you can explain and
-demonstrate your experience with them. Technologies you are still
-learning are best labeled as "currently learning" or "next to explore."
-
-------------------------------------------------------------------------
-
-## 🚀 Projects Featured
-
-### Foursight Car Rental Management System
-
-A C console application supporting up to 400 cars, 1,000 customers, and
-2,000 rental records via flat-file storage. Features role-based login, a
-live dashboard, automated late-fee calculation, barcode generation (via
-the `zint` CLI), SMTP email notifications (via `libcurl`), and an
-ANSI-colored terminal UI.
-
-**[📁 Source
-Code](https://github.com/Wolfgabriel271/CPEP112A-Final-project-Foursight-Car-Rental-Management-System-in-C-)**
-
-### Kape Inato Cafe Management System
-
-A PHP/MySQLi web system built for a local café in Tagbilaran, Bohol. It
-combines a customer-facing online ordering platform with an admin
-dashboard for inventory, sales analytics, and menu/order management,
-powered by a MySQL database.
-
-**[📁 Source
-Code](https://github.com/Wolfgabriel271/kapeinato)**
-
-### HX-1 Rover --- Autonomous Robot
-
-An ESP32-based autonomous robot supporting Sumobot, Human Following,
-Obstacle Avoidance, and Maze Solving modes, controlled through a
-smartphone web interface over Wi-Fi. It includes a 4-DOF robotic arm,
-dual webcam feed, and an Orange Pi network bridge running a Java
-WebSocket server.
-
-**[📁 Source
-Code](https://github.com/Wolfgabriel271/HX-1-Rover-ESP32-Autonomous-Robot-System)**
-
-### Articuno --- Maze-Solving Line Follower Robot
-
-An Arduino Uno robot built for my Data Structures and Algorithms final
-project. It follows lines with a PID controller on six IR sensors,
-explores mazes with the left-hand rule, and records every junction
-decision on an array-based stack. Dead-end patterns (`x B y`) are
-reduced as they are pushed, so a second run can replay a dead-end-free
-route. Written as three tuned sketches for a curved line track, a simple
-maze, and a long maze.
-
-**[📁 Source
-Code](https://github.com/Wolfgabriel271/Articuno-Arduino-Line-Follower-Maze-Solver)**
-
-------------------------------------------------------------------------
-
-## 📁 Repository Structure
-
-``` text
-wolfgabriel271.github.io/
-├── index.html
-├── about.html
-├── resume.html
-├── projects.html
-├── certifications.html
-├── contact.html
-├── style.css
-├── script.js
-├── favicon-32x32.png
-├── jazenme.jpg
-├── Certificate 1.jpg
-├── Certificate 2.png
-├── Certificate 3.png
-├── Certificate 4.png
-├── Certificate 5.png
-├── Certificate 6.png
-├── Certificate 7.png
-├── Final kapeinato 2.png
-├── Foursight Car Rental Management System.png
-├── HX-1 Rover.png
-└── articuno-robot.jpg
+```
+/                         <- one level ABOVE the public web root
+├── config.php            # DB + SMTP credentials (NOT committed)
+└── htdocs/               # public web root
+    ├── index.php         # Landing page
+    ├── menu.php          # Public menu + customer feedback
+    ├── order.php         # Online ordering, payment proof, order lookup
+    ├── login.php         # Admin login
+    ├── admin.php         # Admin dashboard (menu, orders, inventory, feedback, analytics, logs)
+    ├── notifications.php # JSON endpoint polled by the admin dashboard
+    ├── reset.php         # Auth-guarded test-data wipe
+    ├── db.php            # MySQLi connection (loads ../config.php)
+    ├── helpers.php       # Shared helpers (image fallbacks, safe DB error logging)
+    ├── script.js         # QR generate / scan logic
+    ├── style.css         # Site-wide styles
+    ├── src/              # PHPMailer v7.0.2 (bundled; order.php loads Exception, PHPMailer, SMTP)
+    └── uploads/          # Menu images
+        └── payment_proofs/   # Customer payment screenshots
 ```
 
-The filenames above reflect the expected project structure; keep your
-actual image and certificate filenames in sync with the references used
-in the HTML.
+> `config.php` lives **outside** `htdocs` on purpose, so it can never be served to the browser.
 
-------------------------------------------------------------------------
+---
 
-## 💻 Run Locally
+## 🚀 Getting Started
 
-1.  Download or clone the repository.
-2.  Open the project folder in **Visual Studio Code**.
-3.  Open `index.html` using the **Live Server** extension, or open the
-    HTML file directly in a browser.
-4.  Test all six pages, the role animation, theme control, navigation,
-    links, and responsive behavior.
-5.  Check the site at mobile widths and with reduced motion enabled
-    before publishing.
+### 1. Clone the repository
+```bash
+git clone https://github.com/<your-username>/<your-repo>.git
+cd <your-repo>
+```
 
-No build command is required for a plain HTML/CSS/JavaScript version.
-External fonts and icon libraries may require an internet connection.
+### 2. Create the database
+Create a MySQL database and the tables below (this schema is reconstructed from the queries in the code; adjust types as needed):
 
-------------------------------------------------------------------------
+```sql
+CREATE TABLE users (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(50) NOT NULL UNIQUE,
+  password VARCHAR(255) NOT NULL            -- bcrypt hash
+);
 
-## 🌐 Live Site
+CREATE TABLE menu_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  name VARCHAR(120) NOT NULL,
+  description TEXT,
+  category ENUM('Pizza','Pasta','Drinks','Appetizers') NOT NULL DEFAULT 'Pizza',
+  price DECIMAL(10,2) NOT NULL,
+  is_special TINYINT(1) NOT NULL DEFAULT 0,
+  image_path VARCHAR(255) DEFAULT 'default.jpg',
+  stock_quantity INT NOT NULL DEFAULT 100,
+  is_available TINYINT(1) NOT NULL DEFAULT 1,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
 
-**[wolfgabriel271.github.io](https://wolfgabriel271.github.io)**
+CREATE TABLE online_orders (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  customer_name VARCHAR(100) NOT NULL,
+  email VARCHAR(150) NOT NULL,
+  phone VARCHAR(30),
+  total_amount DECIMAL(10,2) NOT NULL,
+  pickup_time DATETIME NULL,
+  special_instructions TEXT,
+  status ENUM('pending','confirmed','preparing','ready','completed','cancelled') DEFAULT 'pending',
+  payment_status VARCHAR(30) DEFAULT 'unpaid',   -- unpaid | proof_submitted | confirmed
+  payment_method VARCHAR(20),                    -- GCash | Maya
+  payment_proof VARCHAR(255),
+  payment_confirmed_at DATETIME NULL,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
+  updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
+);
 
-------------------------------------------------------------------------
+CREATE TABLE online_order_items (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  online_order_id INT NOT NULL,
+  menu_item_id INT NOT NULL,
+  quantity INT NOT NULL,
+  price_at_time DECIMAL(10,2) NOT NULL,
+  FOREIGN KEY (online_order_id) REFERENCES online_orders(id) ON DELETE CASCADE
+);
 
-## 📬 Contact
+CREATE TABLE feedback (
+  id INT AUTO_INCREMENT PRIMARY KEY,
+  menu_item_id INT NOT NULL,
+  customer_name VARCHAR(100),
+  rating TINYINT NOT NULL,
+  comment TEXT,
+  created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
+);
+```
 
--   **Email:** jazdigamon12@gmail.com
--   **GitHub:** [@Wolfgabriel271](https://github.com/Wolfgabriel271)
--   **LinkedIn:** Jazen Gabriel Digamon
+### 3. Create your admin account
+Generate a bcrypt hash and insert it:
+```php
+<?php echo password_hash('your-strong-password', PASSWORD_BCRYPT);
+```
+```sql
+INSERT INTO users (username, password) VALUES ('admin', '<paste-hash-here>');
+```
 
-------------------------------------------------------------------------
+### 4. Configure credentials
+Copy `config.sample.php` to `config.php`, place it **one level above** your web root, and fill in your values:
 
-<p align="center">
-  Made with ⚡ and code by <strong>Jazen Gabriel M. Digamon</strong> · University of Bohol · BS Computer Engineering
-</p>
+```php
+define('DB_HOST', 'your-db-host');
+define('DB_USER', 'your-db-user');
+define('DB_PASS', 'your-db-password');
+define('DB_NAME', 'your-db-name');
+
+define('SMTP_HOST', 'smtp.gmail.com');
+define('SMTP_PORT', 587);
+define('SMTP_USER', 'yourgmail@gmail.com');
+define('SMTP_PASS', 'your-16-char-app-password');   // https://myaccount.google.com/apppasswords
+define('SMTP_FROM_NAME', 'Kape Inato');
+```
+
+Can't place a file above `htdocs`? `db.php` falls back to environment variables set in `.htaccess` (`SetEnv DB_HOST ...`). If you go that route, make sure `.htaccess` is **not** committed.
+
+### 5. PHPMailer (already included)
+[PHPMailer](https://github.com/PHPMailer/PHPMailer) v7.0.2 is bundled in `htdocs/src/`, so there is nothing to install. `order.php` only loads `Exception.php`, `PHPMailer.php`, and `SMTP.php`. The other files in that folder (`OAuth.php`, `POP3.php`, etc.) are unused, but harmless to keep.
+
+If `src/PHPMailer.php` is ever missing, ordering still works. Only email confirmations are disabled.
+
+### 6. Folder permissions
+Make sure `uploads/` and `uploads/payment_proofs/` exist and are writable (`755`), and that the app can write `action_logs.txt`.
+
+### 7. Deploy
+Upload the contents of `htdocs/` to your host's public web root, then visit:
+- `/` — public site
+- `/login.php` — admin login
+
+---
+
+## 🔒 Security Notes
+
+- All database access uses **prepared statements**; output is escaped with `htmlspecialchars()`.
+- Passwords use **bcrypt** (`password_verify`); the old MD5 fallback was removed.
+- Session ID is regenerated on login to prevent session fixation.
+- Uploads are validated by **real MIME type** (via `finfo`) and size, and renamed with unique IDs.
+- Raw DB errors are logged server-side and never shown to visitors.
+- Credentials live outside the web root and are **gitignored**.
+
+**Known areas to improve** (good first issues!):
+- Several admin actions (status changes, deletes, resets) run on `GET` requests. Moving them to `POST` with **CSRF tokens** would prevent forged-link attacks.
+- `reset.php` and the factory reset are destructive. Consider a confirmation step or disabling them in production.
+- `script.js` posts to `qr-tool.php`, which is not included in this repo. Add it or remove that flow.
+
+---
+
+## 🗺️ Roadmap Ideas
+- CSRF protection and `POST`-only admin actions
+- Move inline CSS/JS in `order.php` and `admin.php` into separate files
+- Customer accounts and order history
+- Online payment gateway integration
+- Unit/integration tests and a `schema.sql` migration file
+
+---
+
+## 👥 Credits
+
+Email sending powered by [PHPMailer](https://github.com/PHPMailer/PHPMailer), licensed under LGPL 2.1 (license headers are kept in the source files in `src/`).
+
+Built for **Kape Inato** (*Kape En Ato*), Tagbilaran City, Bohol, Philippines. ☕
+
+## 📄 License
+
+Choose a license (e.g. [MIT](https://choosealicense.com/licenses/mit/)) and add a `LICENSE` file before publishing.
